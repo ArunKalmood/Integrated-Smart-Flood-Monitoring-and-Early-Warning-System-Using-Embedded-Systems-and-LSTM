@@ -44,7 +44,9 @@ import { toastError } from '../../utils/toast';
 const REFRESH_MS         = 5000;
 const DANGER_WATER_LEVEL = 8;    // metres
 const RISK_WINDOW_DAYS   = 7;
-const STALE_MINUTES      = 60;
+// Match backend SENSOR_OFFLINE_AFTER_MINUTES (5 min) so the dashboard and the
+// sensor status badge agree on when a reading is too old to display as live data.
+const STALE_MINUTES      = 5;
 const TOOLTIP_STYLE = {
   borderRadius: '12px', border: 'none',
   boxShadow: '0 4px 20px rgba(0,0,0,0.1)', fontSize: 12,
@@ -89,7 +91,8 @@ const SerialLiveCards = memo(function SerialLiveCards({ loading, readings, t }) 
     waterUnit     = 'cm';
     waterSubtitle = `${formatNumber(serialReading.distance_m, 3)} m · USB direct`;
     waterColor    = serialReading.critical ? 'red' : serialReading.warning ? 'amber' : 'blue';
-  } else if (readings?.water_level) {
+  } else if (readings?.water_level &&
+             ageInMinutes(readings.water_level.recorded_at) < STALE_MINUTES) {
     waterValue    = formatNumber(readings.water_level.value * 100, 1);
     waterUnit     = 'cm';
     waterSubtitle = `${formatNumber(readings.water_level.value, 3)} m · ${formatRelative(readings.water_level.recorded_at)}`;
@@ -97,7 +100,7 @@ const SerialLiveCards = memo(function SerialLiveCards({ loading, readings, t }) 
   } else {
     waterValue    = null;
     waterUnit     = 'cm';
-    waterSubtitle = t('dash_no_readings');
+    waterSubtitle = readings?.water_level ? t('dash_sensor_offline') : t('dash_no_readings');
     waterColor    = 'blue';
   }
 
@@ -108,7 +111,8 @@ const SerialLiveCards = memo(function SerialLiveCards({ loading, readings, t }) 
     rainValue    = serialReading.rainfall ? 'DETECTED' : 'NO RAIN';
     rainSubtitle = 'YL-83 · USB direct';
     rainColor    = serialReading.rainfall ? 'teal' : 'slate';
-  } else if (readings?.rainfall != null) {
+  } else if (readings?.rainfall != null &&
+             ageInMinutes(readings.rainfall.recorded_at) < STALE_MINUTES) {
     rainValue    = readings.rainfall.value > 0 ? 'DETECTED' : 'NO RAIN';
     rainSubtitle = readings.rainfall.recorded_at
       ? `YL-83 · ${formatRelative(readings.rainfall.recorded_at)}`
@@ -116,7 +120,7 @@ const SerialLiveCards = memo(function SerialLiveCards({ loading, readings, t }) 
     rainColor    = readings.rainfall.value > 0 ? 'teal' : 'slate';
   } else {
     rainValue    = null;
-    rainSubtitle = t('dash_no_readings');
+    rainSubtitle = readings?.rainfall != null ? t('dash_sensor_offline') : t('dash_no_readings');
     rainColor    = 'slate';
   }
 

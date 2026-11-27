@@ -13,6 +13,7 @@ from models.sensor import READING_FIELD_FOR_TYPE, Sensor
 from schemas.data_schema import SensorCreate, SensorDataCreate
 from services.prediction import record_live_prediction
 from services.readings import READING_FIELDS, sensor_health, sensor_status
+from services.sms_alerts import send_flood_sms_alerts
 from utils.config import settings
 from utils.serializers import model_to_dict
 from utils.timeutil import as_utc, iso, utc_now
@@ -44,6 +45,7 @@ def serialize_sensor(sensor: Sensor, db: Optional[Session] = None) -> dict:
             data["reading_recorded_at"] = iso(latest_reading.recorded_at)
             age = utc_now() - as_utc(latest_reading.recorded_at)
             data["is_stale"] = age > timedelta(minutes=settings.LIVE_READING_WINDOW_MINUTES)
+            data["is_offline"] = age > timedelta(minutes=settings.SENSOR_OFFLINE_AFTER_MINUTES)
             if not data.get("last_seen") and latest_reading.recorded_at:
                 data["last_seen"] = iso(latest_reading.recorded_at)
         else:
@@ -51,6 +53,7 @@ def serialize_sensor(sensor: Sensor, db: Optional[Session] = None) -> dict:
             data["rainfall"] = None
             data["reading_recorded_at"] = None
             data["is_stale"] = True
+            data["is_offline"] = True
 
         latest_pred = (db.query(Prediction)
                        .filter(Prediction.sensor_id == sensor.id)
@@ -196,6 +199,19 @@ async def ingest_sensor_data(
 
     prediction = record_live_prediction(db, sensor_id=sensor.id)
     db.commit()
+
+    # ── SMS flood alert hook ───────────────────────────────────────────────────
+    # Must run AFTER db.commit() so sensor data and prediction are durably stored
+    # before any SMS is dispatched.  Failures are caught and logged; they must
+    # never interrupt the sensor ingestion response.
+    try:
+        _risk = prediction.risk_level if prediction else "safe"
+        await send_flood_sms_alerts(db, _risk)
+    except Exception as _sms_exc:
+        import logging as _sms_logging
+        _sms_logging.getLogger(__name__).error(
+            "SMS alert hook error (sensor data already committed): %s", _sms_exc, exc_info=True
+        )
 
     return {"status": "received", "sensor_id": sensor.id,
             "risk_level": prediction.risk_level if prediction else None}

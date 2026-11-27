@@ -4,7 +4,7 @@ from database.connection import get_db
 from models.user import User, UserRole
 from schemas.user_schema import UserUpdate, UserRoleChange
 from auth.jwt_handler import get_current_user
-from auth.permissions import require_permission, ASSIGNABLE_USER_ROLES
+from auth.permissions import require_permission, ASSIGNABLE_USER_ROLES, is_admin_account
 from utils.audit import log_action
 from services.accounts import serialize_account
 
@@ -84,3 +84,26 @@ async def change_user_role(
     db.commit()
     db.refresh(user)
     return serialize_account(user)
+
+
+@router.delete("/admin/{user_id}", status_code=200)
+async def delete_user(
+    user_id: int,
+    request: Request,
+    current_user=Depends(require_permission("users.delete")),
+    db: Session = Depends(get_db),
+):
+    """super_admin only: permanently delete a regular (non-admin) user account."""
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    # Safety guard: this endpoint must never delete admin accounts
+    if is_admin_account(user):
+        raise HTTPException(status_code=403, detail="Admin accounts cannot be deleted via this endpoint")
+    snapshot = {"email": user.email, "full_name": user.full_name, "role": user.role.value}
+    log_action(db, current_user, "USER_DELETE", resource="users", resource_id=user_id,
+               before=snapshot, after=None,
+               ip_address=request.client.host if request.client else None)
+    db.delete(user)
+    db.commit()
+    return {"detail": "User deleted", "user_id": user_id}

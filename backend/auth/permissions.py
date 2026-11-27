@@ -65,6 +65,7 @@ PERMISSIONS = {
     # Administration
     "users.view_all":        frozenset({SUPER_ADMIN, DISTRICT_ADMIN}),
     "users.change_role":     frozenset({SUPER_ADMIN}),
+    "users.delete":          frozenset({SUPER_ADMIN}),
     "admin.invite":          frozenset({SUPER_ADMIN}),
     "audit.view":            frozenset({SUPER_ADMIN, DISTRICT_ADMIN}),
     # Unmasked phone numbers of other people (responders need to call them)

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Dam LSTM Training Script
 ========================
 Trains a regression LSTM on simulated dam sensor data to predict future
@@ -257,10 +257,27 @@ def main(csv_path: str | None = None):
     df_train = df.iloc[:n_train].reset_index(drop=True)
     df_val   = df.iloc[n_train : n_train + n_val].reset_index(drop=True)
     df_test  = df.iloc[n_train + n_val:].reset_index(drop=True)
-    print(f"\n[2] Chronological split  (no shuffle):")
-    print(f"    Train : {len(df_train):,} rows  ({TRAIN_FRAC*100:.0f}%)")
-    print(f"    Val   : {len(df_val):,} rows  ({VAL_FRAC*100:.0f}%)")
-    print(f"    Test  : {len(df_test):,} rows  ({(1-TRAIN_FRAC-VAL_FRAC)*100:.0f}%)")
+
+    # ── Target-horizon trim ───────────────────────────────────────────────────
+    # Every row at timestamp T carries pre-stamped targets at T+15 and T+30.
+    # The largest horizon is 30 minutes (= 30 rows at 1-min sampling).
+    # The last 30 rows of train and val have next_30min targets whose referenced
+    # timestamps fall inside the following partition — target leakage.
+    # Trimming the last TARGET_HORIZON rows from each of those two partitions
+    # ensures every target used during training and validation refers exclusively
+    # to a timestamp within that same partition.
+    # Test is the final partition: it has no subsequent partition to leak into,
+    # so it is intentionally left untrimmed.
+    TARGET_HORIZON = 30   # rows == minutes at 1-min sampling (the larger horizon)
+    df_train = df_train.iloc[: len(df_train) - TARGET_HORIZON].reset_index(drop=True)
+    df_val   = df_val  .iloc[: len(df_val)   - TARGET_HORIZON].reset_index(drop=True)
+    # df_test is intentionally not trimmed — no subsequent partition exists.
+    # ─────────────────────────────────────────────────────────────────────────
+
+    print(f"\n[2] Chronological split  (no shuffle, with target-horizon trim):")
+    print(f"    Train : {len(df_train):,} rows  (trimmed from {n_train:,})")
+    print(f"    Val   : {len(df_val):,} rows  (trimmed from {n_val:,})")
+    print(f"    Test  : {len(df_test):,} rows  (untrimmed)")
 
     # 3. Build windows from each split
     print(f"\n[3] Building {WINDOW_LEN}-step sliding windows ...")

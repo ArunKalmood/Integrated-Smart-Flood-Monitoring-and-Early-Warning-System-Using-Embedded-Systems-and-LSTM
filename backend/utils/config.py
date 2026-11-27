@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     TWILIO_SID: str = ""
     TWILIO_TOKEN: str = ""
     TWILIO_FROM: str = ""
+    # Minimum seconds between consecutive critical-flood SMS broadcasts.
+    # Prevents duplicate alerts while sensor readings stay at "danger".
+    SMS_ALERT_COOLDOWN_SECONDS: int = 1800
     FCM_SERVER_KEY: str = ""
     GOOGLE_MAPS_KEY: str = ""
     GOOGLE_CLIENT_ID: str = ""

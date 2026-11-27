@@ -193,18 +193,21 @@ export default function ArduinoLivePanel() {
 
   // ── unified display values ─────────────────────────────────────────────────
   // When serial is connected AND we have at least one reading, use USB data.
-  // Otherwise fall back to the API polling result.
+  // Otherwise fall back to the API polling result — but ONLY if the backend
+  // reports the sensor as online (reading is fresh within SENSOR_OFFLINE_AFTER_MINUTES).
+  // Stale readings (online === false) show placeholders instead of old values.
   const usingSerial = serial.connected && serialReading != null;
+  const apiOnline   = apiData?.online === true;
 
   const wcm      = usingSerial ? serialReading.distance_cm
-                 : apiData?.water_level != null ? apiData.water_level * 100 : null;
+                 : (apiOnline && apiData?.water_level != null) ? apiData.water_level * 100 : null;
   const wm       = usingSerial ? serialReading.distance_m
-                 : apiData?.water_level ?? null;
+                 : (apiOnline ? apiData?.water_level : null) ?? null;
 
-  // rainfall: boolean from serial; >0 from API
+  // rainfall: boolean from serial; >0 from API (only when sensor is online)
   const raining  = usingSerial
     ? serialReading.rainfall            // boolean
-    : apiData?.rainfall != null && apiData.rainfall > 0;
+    : apiOnline && apiData?.rainfall != null && apiData.rainfall > 0;
 
   const hasGps   = usingSerial
     ? serialReading.latitude != null

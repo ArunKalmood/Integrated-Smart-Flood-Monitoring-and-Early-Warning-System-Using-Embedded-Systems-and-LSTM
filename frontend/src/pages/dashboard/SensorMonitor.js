@@ -151,7 +151,9 @@ export default function SensorMonitor() {
                         <MapPin className="w-3 h-3" aria-hidden="true" /> {sensor.location || sensor.sensor_id}
                       </p>
                       <div className="flex items-end justify-between">
-                        <span className="text-2xl font-bold text-slate-800 dark:text-white">{formatReading(sensor.current_value, sensor.type, sensor.unit)}</span>
+                        <span className="text-2xl font-bold text-slate-800 dark:text-white">
+                          {sensor.is_offline ? '—' : formatReading(sensor.current_value, sensor.type, sensor.unit)}
+                        </span>
                         <div className="text-right text-xs text-slate-500">
                           <p className="flex items-center gap-1 justify-end">
                             <Battery className="w-3 h-3" aria-hidden="true" />

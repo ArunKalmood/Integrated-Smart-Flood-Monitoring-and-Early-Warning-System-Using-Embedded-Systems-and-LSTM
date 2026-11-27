@@ -8,7 +8,7 @@
  */
 import {
   LayoutDashboard, Radio, Brain, AlertTriangle, Package, Map,
-  Home, Users, MessageSquare, Bell, FileText, User, Settings, Sparkles, TrendingUp,
+  Home, Users, MessageSquare, Bell, FileText, User, Settings, Sparkles, TrendingUp, UserCog,
 } from 'lucide-react';
 import { can } from './permissions';
 
@@ -23,6 +23,7 @@ export const DASHBOARD_PAGES = [
   { path: '/dashboard/routes',        labelKey: 'nav_routes',        icon: Map,             permission: null },
   { path: '/dashboard/evacuation',    labelKey: 'nav_evacuation',    icon: Home,            permission: 'evacuation.manage' },
   { path: '/dashboard/volunteers',    labelKey: 'nav_volunteers',    icon: Users,           permission: 'volunteers.view' },
+  { path: '/dashboard/users',         labelKey: 'nav_user_mgmt',     icon: UserCog,         permission: 'users.view_all' },
   { path: '/dashboard/feedback',      labelKey: 'nav_feedback',      icon: MessageSquare,   permission: null },
   { path: '/dashboard/notifications', labelKey: 'nav_notifications', icon: Bell,            permission: null },
   { path: '/dashboard/reports',       labelKey: 'nav_reports',       icon: FileText,        permission: 'reports.view' },

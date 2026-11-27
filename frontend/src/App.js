@@ -36,6 +36,7 @@ const FeedbackPortal   = lazy(() => import('./pages/dashboard/FeedbackPortal'));
 const Notifications    = lazy(() => import('./pages/dashboard/Notifications'));
 const Reports          = lazy(() => import('./pages/dashboard/Reports'));
 const Profile          = lazy(() => import('./pages/dashboard/Profile'));
+const UserManagement   = lazy(() => import('./pages/dashboard/UserManagement'));
 const SettingsHome     = lazy(() => import('./pages/dashboard/settings/SettingsHome'));
 const AccountSection   = lazy(() => import('./pages/dashboard/settings/AccountSection'));
 const SecuritySection  = lazy(() => import('./pages/dashboard/settings/SecuritySection'));
@@ -56,6 +57,7 @@ const PAGE_COMPONENTS = {
   '/dashboard/routes':        RouteMap,
   '/dashboard/evacuation':    EvacuationCenter,
   '/dashboard/volunteers':    VolunteerMgmt,
+  '/dashboard/users':         UserManagement,
   '/dashboard/feedback':      FeedbackPortal,
   '/dashboard/notifications': Notifications,
   '/dashboard/reports':       Reports,

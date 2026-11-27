@@ -180,8 +180,11 @@ export const lstmAPI = {
 };
 
 export const userAPI = {
-  getProfile:    ()     => api.get('/users/profile'),
-  updateProfile: (data) => api.put('/users/profile', data),
+  getProfile:    ()           => api.get('/users/profile'),
+  updateProfile: (data)       => api.put('/users/profile', data),
+  getAll:        (params)     => api.get('/users/admin/all-users', { params }),
+  deleteUser:    (id)         => api.delete(`/users/admin/${id}`),
+  changeRole:    (id, role)   => api.patch(`/users/admin/${id}/role`, { role }),
 };
 
 export default api;

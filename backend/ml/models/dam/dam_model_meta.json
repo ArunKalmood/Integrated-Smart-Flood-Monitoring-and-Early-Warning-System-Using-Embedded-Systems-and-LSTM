@@ -2,7 +2,7 @@
   "model_name": "dam_lstm_simulated_v1.keras",
   "training_source": "SIMULATED",
   "disclaimer": "This model is trained on SIMULATED data only. Do NOT use for real-world safety decisions. Predictions must be labelled EXPERIMENTAL.",
-  "created_at": "2026-11-15T12:27:51.225895Z",
+  "created_at": "2026-11-16T14:18:44.899819Z",
   "csv_used": "dam_lstm_dataset.csv",
   "window_len": 60,
   "n_features": 2,
@@ -17,14 +17,14 @@
   "n_outputs": 2,
   "sampling_minutes": 1,
   "split": {
-    "train_rows": 10059,
-    "val_rows": 2155,
+    "train_rows": 10029,
+    "val_rows": 2125,
     "test_rows": 2156,
-    "train_windows": 9999,
-    "val_windows": 2095,
+    "train_windows": 9969,
+    "val_windows": 2065,
     "test_windows": 2096
   },
-  "epochs_trained": 93,
+  "epochs_trained": 89,
   "thresholds_cm": {
     "normal_max": 5.0,
     "warning_max": 7.5,
@@ -35,12 +35,12 @@
   "buffer_unit": "centimetres",
   "unit_conversion_note": "DB stores water_level in metres. live_buffer.push() multiplies by 100 to convert to centimetres before storing in the rolling window.",
   "test_metrics_lstm": {
-    "mae_overall": 0.2509,
-    "rmse_overall": 0.3714,
-    "mae_15min_cm": 0.1676,
-    "mae_30min_cm": 0.3342,
-    "rmse_15min_cm": 0.2402,
-    "rmse_30min_cm": 0.4671
+    "mae_overall": 0.2366,
+    "rmse_overall": 0.3595,
+    "mae_15min_cm": 0.1458,
+    "mae_30min_cm": 0.3275,
+    "rmse_15min_cm": 0.2248,
+    "rmse_30min_cm": 0.456
   },
   "test_metrics_baseline": {
     "mae_overall": 0.4477,

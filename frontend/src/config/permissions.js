@@ -102,6 +102,9 @@ export const PERMISSIONS = {
   "users.change_role": [
     "super_admin"
   ],
+  "users.delete": [
+    "super_admin"
+  ],
   "admin.invite": [
     "super_admin"
   ],
