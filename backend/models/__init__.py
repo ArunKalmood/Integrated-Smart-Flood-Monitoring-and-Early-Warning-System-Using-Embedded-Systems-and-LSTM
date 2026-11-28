@@ -11,10 +11,24 @@ from models.evacuation_center import EvacuationCenter, Resource, Alert, Report
 from models.audit_log import AuditLog
 from models.admin_invite import AdminInvite
 from models.ai_analysis import AIAnalysisHistory
+from models.emergency_sms import (
+    EmergencySMSSetting,
+    EmergencySMSTemplate,
+    EmergencyAlert,
+    SMSLog,
+    EmergencySMSAuditLog,
+    BroadcastSeverity,
+    BroadcastSendingMode,
+    BroadcastStatus,
+    SMSDeliveryStatus,
+)
 
 __all__ = [
     "User", "Admin", "Volunteer", "Sensor",
     "FloodData", "Prediction", "SOS", "Feedback",
     "Notification", "EvacuationCenter", "Resource", "Alert", "Report",
     "AuditLog", "AdminInvite", "AIAnalysisHistory",
+    "EmergencySMSSetting", "EmergencySMSTemplate", "EmergencyAlert",
+    "SMSLog", "EmergencySMSAuditLog", "BroadcastSeverity",
+    "BroadcastSendingMode", "BroadcastStatus", "SMSDeliveryStatus",
 ]

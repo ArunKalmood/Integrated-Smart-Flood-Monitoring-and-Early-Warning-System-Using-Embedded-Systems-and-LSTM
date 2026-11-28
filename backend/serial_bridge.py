@@ -35,7 +35,7 @@ import requests
 # ─────────────────────────────────────────────────────────────
 #  CONFIG  –  edit these three values
 # ─────────────────────────────────────────────────────────────
-SERIAL_PORT  = "COM7"          # Windows: "COM3", "COM4" … | Linux: "/dev/ttyUSB0"
+SERIAL_PORT  = "/dev/ttyUSB0"     # Windows: "COM3", "COM4" … | Linux: "/dev/ttyUSB0"
 BAUD_RATE    = 115200             # Must match Arduino Serial.begin(BAUD)
 DEVICE_KEY   = "XYnEJ_xPht1ogPphEwrIKu1O3c23q7OOa5NSlHmUEec"
 SENSOR_ID    = "ARDUINO-001"   # Must match what you registered

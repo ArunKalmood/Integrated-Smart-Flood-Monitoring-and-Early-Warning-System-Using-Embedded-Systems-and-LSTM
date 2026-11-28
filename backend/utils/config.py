@@ -46,6 +46,15 @@ class Settings(BaseSettings):
     SMTP_PORT: int = 587
     SMTP_USER: str = ""
     SMTP_PASS: str = ""
+    # Exotel SMS Configuration
+    EXOTEL_API_KEY: str = ""
+    EXOTEL_API_TOKEN: str = ""
+    EXOTEL_ACCOUNT_SID: str = ""
+    EXOTEL_SUBDOMAIN: str = "api.exotel.com"
+    EXOTEL_SENDER_ID: str = "EXOSMS"
+    SMS_PROVIDER: str = "exotel"
+    SMS_MODE: str = "live"
+    # Legacy fallbacks (optional)
     TWILIO_SID: str = ""
     TWILIO_TOKEN: str = ""
     TWILIO_FROM: str = ""

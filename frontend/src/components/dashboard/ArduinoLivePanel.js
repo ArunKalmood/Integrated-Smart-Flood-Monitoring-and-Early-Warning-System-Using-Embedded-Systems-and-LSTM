@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import usePolling from '../../hooks/usePolling';
 import { useSerial } from '../../context/SerialContext';
+import { useAuth } from '../../context/AuthContext';
 import { parseDate } from '../../utils/datetime';
 import { formatNumber } from '../../utils/units';
 
@@ -149,6 +150,9 @@ function LiveClock({ isoString }) {
 // ── main component ─────────────────────────────────────────────────────────────
 
 export default function ArduinoLivePanel() {
+  const { isAdmin, can } = useAuth();
+  const canView = Boolean(isAdmin || can?.('sensors.manage'));
+
   // ── serial context (Web Serial — primary source) ───────────────────────────
   const { reading: serialReading, serial } = useSerial();
 
@@ -181,7 +185,7 @@ export default function ArduinoLivePanel() {
     }
   }, [serial.connected]);
 
-  usePolling(poll, POLL_MS);
+  usePolling(poll, canView ? POLL_MS : null);
 
   // Flash border on new serial reading
   useEffect(() => {
@@ -242,6 +246,8 @@ export default function ArduinoLivePanel() {
     : isWarning
     ? 'border-amber-300 dark:border-amber-700'
     : 'border-emerald-200 dark:border-emerald-800/40';
+
+  if (!canView) return null;
 
   const serialSupported = serial.supported;
 

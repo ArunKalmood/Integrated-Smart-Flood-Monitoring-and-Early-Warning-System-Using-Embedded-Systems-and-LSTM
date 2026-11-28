@@ -37,6 +37,7 @@ const Notifications    = lazy(() => import('./pages/dashboard/Notifications'));
 const Reports          = lazy(() => import('./pages/dashboard/Reports'));
 const Profile          = lazy(() => import('./pages/dashboard/Profile'));
 const UserManagement   = lazy(() => import('./pages/dashboard/UserManagement'));
+const EmergencySMSCenter = lazy(() => import('./pages/dashboard/EmergencySMSCenter'));
 const SettingsHome     = lazy(() => import('./pages/dashboard/settings/SettingsHome'));
 const AccountSection   = lazy(() => import('./pages/dashboard/settings/AccountSection'));
 const SecuritySection  = lazy(() => import('./pages/dashboard/settings/SecuritySection'));
@@ -53,6 +54,7 @@ const PAGE_COMPONENTS = {
   '/dashboard/ai-intelligence': AIFloodIntelligence,
   '/dashboard/lstm-prediction': LSTMPrediction,
   '/dashboard/sos':           SOSDashboard,
+  '/dashboard/emergency-sms': EmergencySMSCenter,
   '/dashboard/resources':     ResourceTracker,
   '/dashboard/routes':        RouteMap,
   '/dashboard/evacuation':    EvacuationCenter,

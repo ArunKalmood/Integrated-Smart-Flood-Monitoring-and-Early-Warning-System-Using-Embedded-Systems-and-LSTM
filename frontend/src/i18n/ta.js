@@ -22,6 +22,7 @@ const ta = {
   nav_reports: 'அறிக்கைகள்',
   nav_profile: 'சுயவிவரம்',
   nav_settings: 'அமைப்புகள்',
+  nav_emergency_sms: 'அவசர எஸ்எம்எஸ்',
   public_site: '← பொது தளம்',
   admin: 'நிர்வாகி',
   loading: 'ஏற்றுகிறது…',

@@ -47,6 +47,7 @@ from sqlalchemy.orm import Session
 
 from models.user import User
 from notifications.notification_service import notification_service
+from services.sms_service import get_sms_provider
 from utils.config import settings
 from utils.notification_prefs import prefs_for
 
@@ -100,7 +101,11 @@ def _valid_phone(phone: str | None) -> bool:
 
 
 def _credentials_configured() -> bool:
-    return all([settings.TWILIO_SID, settings.TWILIO_TOKEN, settings.TWILIO_FROM])
+    try:
+        provider = get_sms_provider()
+        return provider.is_configured() if hasattr(provider, "is_configured") else True
+    except Exception:
+        return False
 
 
 def _alert_message() -> str:
@@ -227,7 +232,7 @@ async def send_flood_sms_alerts(db: Session, risk_level: str) -> SmsAlertResult:
         # the moment credentials are added while a danger event is in progress).
         with _lock:
             _update_risk_and_check_transition(risk_level)
-        log.debug("SMS flood alert: Twilio not configured; skipped without consuming cooldown.")
+        log.debug("SMS flood alert: SMS provider not configured; skipped without consuming cooldown.")
         return SmsAlertResult()
 
     cooldown = settings.SMS_ALERT_COOLDOWN_SECONDS

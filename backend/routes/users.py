@@ -1,5 +1,7 @@
+from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
+from sqlalchemy import distinct, or_, desc, func
 from database.connection import get_db
 from models.user import User, UserRole
 from schemas.user_schema import UserUpdate, UserRoleChange
@@ -47,18 +49,64 @@ async def update_profile(
 
 @router.get("/admin/all-users")
 async def get_all_users(
-    role: str = None,
-    limit: int = Query(50, ge=1, le=200),
+    role: Optional[str] = None,
+    search: Optional[str] = None,
+    location: Optional[str] = None,
+    limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
     current_user=Depends(require_permission("users.view_all")),
     db: Session = Depends(get_db)
 ):
+    base_query = db.query(User).filter(User.is_active.is_(True))
+    total_registered = base_query.count()
+
+    # Calculate metrics
+    total_with_phone = base_query.filter(User.phone.isnot(None), User.phone != "").count()
+    total_with_location = base_query.filter(
+        ((User.city.isnot(None)) & (User.city != "")) |
+        ((User.address.isnot(None)) & (User.address != ""))
+    ).count()
+
+    # Distinct registered user cities
+    city_rows = db.query(distinct(User.city)).filter(
+        User.is_active.is_(True),
+        User.city.isnot(None),
+        User.city != ""
+    ).all()
+    cities = sorted([r[0].strip() for r in city_rows if r[0] and r[0].strip()])
+
+    # Apply filters
     query = db.query(User)
-    if role:
+    if role and role != "all":
         query = query.filter(User.role == role)
-    total = query.count()
-    users = query.offset(offset).limit(limit).all()
-    return {"total": total, "users": [serialize_account(u) for u in users]}
+    if location and location != "all":
+        loc_term = f"%{location.strip()}%"
+        query = query.filter(
+            or_(User.city.ilike(loc_term), User.state.ilike(loc_term), User.address.ilike(loc_term))
+        )
+    if search and search.strip():
+        s = f"%{search.strip()}%"
+        query = query.filter(
+            or_(
+                User.full_name.ilike(s),
+                User.email.ilike(s),
+                User.phone.ilike(s),
+                User.city.ilike(s),
+                User.address.ilike(s),
+            )
+        )
+
+    total_filtered = query.count()
+    users = query.order_by(desc(User.created_at)).offset(offset).limit(limit).all()
+
+    return {
+        "total": total_filtered,
+        "total_registered": total_registered,
+        "total_with_phone": total_with_phone,
+        "total_with_location": total_with_location,
+        "cities": cities,
+        "users": [serialize_account(u) for u in users],
+    }
 
 
 

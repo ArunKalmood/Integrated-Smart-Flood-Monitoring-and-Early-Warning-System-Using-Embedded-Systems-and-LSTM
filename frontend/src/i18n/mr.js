@@ -22,6 +22,7 @@ const mr = {
   nav_reports: 'अहवाल',
   nav_profile: 'प्रोफाइल',
   nav_settings: 'सेटिंग्ज',
+  nav_emergency_sms: 'आपत्कालीन एसएमएस',
   public_site: '← सार्वजनिक साइट',
   admin: 'प्रशासक',
   loading: 'लोड होत आहे…',

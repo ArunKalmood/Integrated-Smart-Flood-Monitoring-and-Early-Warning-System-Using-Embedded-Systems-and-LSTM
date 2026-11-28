@@ -1,5 +1,5 @@
 import enum
-from sqlalchemy import Column, Integer, String, Boolean, Enum as SQLEnum
+from sqlalchemy import Column, Integer, String, Boolean, Float, Enum as SQLEnum
 from sqlalchemy.orm import relationship
 from sqlalchemy.types import JSON
 from database.connection import Base
@@ -25,6 +25,8 @@ class User(Base):
     city = Column(String(100))
     state = Column(String(100))
     pin_code = Column(String(10))
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
     role = Column(SQLEnum(UserRole), default=UserRole.PUBLIC, nullable=False)
     is_active = Column(Boolean, default=True)
     is_verified = Column(Boolean, default=False)

@@ -24,6 +24,7 @@ const en = {
   nav_reports: 'Reports',
   nav_profile: 'Profile',
   nav_settings: 'Settings',
+  nav_emergency_sms: 'Emergency SMS',
   public_site: '← Public Site',
   admin: 'Admin',
   loading: 'Loading…',

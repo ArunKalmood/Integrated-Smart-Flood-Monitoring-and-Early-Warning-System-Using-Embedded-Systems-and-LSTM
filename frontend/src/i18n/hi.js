@@ -22,6 +22,7 @@ const hi = {
   nav_reports: 'रिपोर्ट',
   nav_profile: 'प्रोफ़ाइल',
   nav_settings: 'सेटिंग्स',
+  nav_emergency_sms: 'आपातकालीन एसएमएस',
   public_site: '← सार्वजनिक साइट',
   admin: 'एडमिन',
   loading: 'लोड हो रहा है…',

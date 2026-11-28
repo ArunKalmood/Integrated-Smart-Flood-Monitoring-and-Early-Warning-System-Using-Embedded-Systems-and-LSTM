@@ -179,6 +179,28 @@ export const lstmAPI = {
   status:  () => api.get('/lstm/status'),
 };
 
+export const emergencySmsAPI = {
+  getStatus:            ()              => api.get('/admin/emergency-sms/status'),
+  toggleMaster:         (enabled)       => api.post('/admin/emergency-sms/toggle-master', { enabled }),
+  getSettings:          ()              => api.get('/admin/emergency-sms/settings'),
+  updateSettings:       (data)          => api.put('/admin/emergency-sms/settings', data),
+  getTemplates:         (severity)      => api.get('/admin/emergency-sms/templates', { params: { severity } }),
+  saveTemplate:         (data)          => api.post('/admin/emergency-sms/templates', data),
+  deleteTemplate:       (templateId)    => api.delete(`/admin/emergency-sms/templates/${templateId}`),
+  calculateRecipients:  (data)          => api.post('/admin/emergency-sms/calculate-recipients', data),
+  generateAIMessage:    (data)          => api.post('/admin/emergency-sms/generate-ai-message', data),
+  previewBroadcast:     (data)          => api.post('/admin/emergency-sms/preview-broadcast', data),
+  broadcast:            (data)          => api.post('/admin/emergency-sms/broadcast', data),
+  testSMS:              (data)          => api.post('/admin/emergency-sms/test-sms', data),
+  getHistory:           (params)        => api.get('/admin/emergency-sms/history', { params }),
+  getAuditLogs:         (params)        => api.get('/admin/emergency-sms/audit-logs', { params }),
+  retryFailed:          (alertId)       => api.post(`/admin/emergency-sms/retry-failed/${alertId}`),
+  getAvailableAreas:    ()              => api.get('/admin/emergency-sms/available-areas'),
+  searchArea:           (query)         => api.get('/admin/emergency-sms/search-area', { params: { query } }),
+  reverseGeocode:       (lat, lon)      => api.get('/admin/emergency-sms/reverse-geocode', { params: { lat, lon } }),
+  getRegisteredUsers:   (params)        => api.get('/admin/emergency-sms/registered-users', { params }),
+};
+
 export const userAPI = {
   getProfile:    ()           => api.get('/users/profile'),
   updateProfile: (data)       => api.put('/users/profile', data),

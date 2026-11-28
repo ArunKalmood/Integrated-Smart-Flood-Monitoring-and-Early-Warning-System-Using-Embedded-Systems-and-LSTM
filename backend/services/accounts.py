@@ -19,6 +19,7 @@ def serialize_account(account) -> dict:
     if is_admin_account(account):
         return {**common, "full_name": account.name, "name": account.name,
                 "department": account.department, "user_type": "admin"}
+    loc = ", ".join(filter(None, [getattr(account, "city", None), getattr(account, "state", None)])) if (getattr(account, "city", None) or getattr(account, "state", None)) else (getattr(account, "address", None) or "Not specified")
     return {
         **common,
         "full_name": account.full_name,
@@ -28,6 +29,8 @@ def serialize_account(account) -> dict:
         "city": account.city,
         "state": account.state,
         "pin_code": account.pin_code,
+        "location": loc,
+        "notification_enabled": getattr(account, "notification_enabled", True),
         "is_verified": account.is_verified,
         "auth_provider": getattr(account, "auth_provider", "local"),
         "user_type": "user",

@@ -29,6 +29,9 @@ from routes.evacuation import router as evacuation_router
 from routes.resources import evac_router, resource_router, alert_router
 from routes.audit import router as audit_router
 from routes.public import router as public_router
+from routes.admin_sms_routes import router as admin_sms_router
+from routes.emergency_routes import router as emergency_router
+from routes.sms_routes import router as sms_router
 from slowapi.errors import RateLimitExceeded
 from utils.rate_limit import limiter, rate_limit_exceeded_handler
 
@@ -156,6 +159,9 @@ app.include_router(alert_router, prefix=API_PREFIX)
 app.include_router(audit_router, prefix=API_PREFIX)
 app.include_router(public_router, prefix=API_PREFIX)
 app.include_router(lstm_router,   prefix=API_PREFIX)
+app.include_router(admin_sms_router, prefix=API_PREFIX)
+app.include_router(emergency_router, prefix=API_PREFIX)
+app.include_router(sms_router, prefix=API_PREFIX)
 
 
 @app.get("/api/health")

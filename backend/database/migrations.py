@@ -26,6 +26,8 @@ NEW_COLUMNS = [
     ("users", "google_sub", "VARCHAR(255)", "unique"),
     ("users", "auth_provider", "VARCHAR(20) NOT NULL DEFAULT 'local'", None),
     ("users", "tokens_valid_after", "TIMESTAMP", None),
+    ("users", "latitude", "FLOAT", None),
+    ("users", "longitude", "FLOAT", None),
 ]
 
 # PostgreSQL native enum types and the members added after release.

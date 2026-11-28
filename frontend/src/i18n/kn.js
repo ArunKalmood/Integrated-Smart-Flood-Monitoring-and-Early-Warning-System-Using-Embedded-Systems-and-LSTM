@@ -22,6 +22,7 @@ const kn = {
   nav_reports: 'ವರದಿಗಳು',
   nav_profile: 'ಪ್ರೊಫೈಲ್',
   nav_settings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+  nav_emergency_sms: 'ತುರ್ತು SMS',
   public_site: '← ಸಾರ್ವಜನಿಕ ತಾಣ',
   admin: 'ನಿರ್ವಾಹಕ',
   loading: 'ಲೋಡ್ ಆಗುತ್ತಿದೆ…',

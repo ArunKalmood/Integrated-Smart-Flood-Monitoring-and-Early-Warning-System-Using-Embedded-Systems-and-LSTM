@@ -22,6 +22,7 @@ const te = {
   nav_reports: 'నివేదికలు',
   nav_profile: 'ప్రొఫైల్',
   nav_settings: 'సెట్టింగ్‌లు',
+  nav_emergency_sms: 'అత్యవసర SMS',
   public_site: '← పబ్లిక్ సైట్',
   admin: 'అడ్మిన్',
   loading: 'లోడ్ అవుతోంది…',

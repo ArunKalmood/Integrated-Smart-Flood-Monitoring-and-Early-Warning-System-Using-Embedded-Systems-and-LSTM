@@ -1,9 +1,8 @@
 """
-Notification service — email, SMS (Twilio), Firebase push notifications
+Notification service — email, SMS (Exotel), Firebase push notifications
 """
 import logging
-
-from utils.config import settings
+from services.sms_service import get_sms_provider
 
 log = logging.getLogger(__name__)
 
@@ -14,21 +13,15 @@ class NotificationService:
         pass
 
     async def send_sms(self, to: str, message: str):
-        """Send an SMS via Twilio. Credentials are read from TWILIO_SID/TOKEN/FROM in .env.
+        """Send an SMS via configured SMS provider (Exotel / Mock).
         Returns silently on configuration or provider errors — never raises."""
-        if not all([settings.TWILIO_SID, settings.TWILIO_TOKEN, settings.TWILIO_FROM]):
-            log.warning("Twilio credentials are not fully configured; SMS not sent to %s", to)
-            return
-
         try:
-            from twilio.rest import Client
-            client = Client(settings.TWILIO_SID, settings.TWILIO_TOKEN)
-            msg = client.messages.create(
-                to=to,
-                from_=settings.TWILIO_FROM,
-                body=message,
-            )
-            log.info("SMS submitted to Twilio for %s (sid=%s)", to, msg.sid)
+            provider = get_sms_provider()
+            res = provider.send_sms(phone=to, message=message)
+            if res.get("success"):
+                log.info("SMS submitted to provider for %s (id=%s)", to, res.get("request_id"))
+            else:
+                log.warning("SMS submission failed for %s: %s", to, res.get("error"))
         except Exception as exc:
             log.error("Failed to send SMS to %s: %s", to, exc)
 

@@ -152,7 +152,7 @@ const SerialLiveCards = memo(function SerialLiveCards({ loading, readings, t }) 
 // Does NOT call useSerial() — no re-renders from serial data.
 
 export default function Dashboard() {
-  const { user, can } = useAuth();
+  const { user, can, isAdmin } = useAuth();
   const { t } = useLanguage();
 
   const [stats,     setStats]     = useState(null);
@@ -283,10 +283,12 @@ export default function Dashboard() {
         />
       </div>
 
-      {/* ── Live Arduino / ESP32 sensor feed ── */}
-      <div className="mb-6">
-        <ArduinoLivePanel />
-      </div>
+      {/* ── Live Arduino / ESP32 sensor feed (Admin only) ── */}
+      {(isAdmin || can('sensors.manage')) && (
+        <div className="mb-6">
+          <ArduinoLivePanel />
+        </div>
+      )}
 
       {/* ── risk / sensor / SOS / centers StatCards ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
